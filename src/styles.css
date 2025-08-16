@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Telemedicine-like theme: glassmorphism + gradients */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.25);
+}
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn-primary {
+  @apply bg-primary-600 hover:bg-primary-700 text-white font-medium px-4 py-2 rounded-lg transition-colors;
+}
+
+.card {
+  @apply glass rounded-2xl p-4 shadow-glass;
+}
+
+.section-title {
+  @apply text-xl md:text-2xl font-semibold text-primary-800;
+}
+
+/* Advanced gradient background */
+.bg-animated-gradient {
+  background: radial-gradient(1200px circle at 0% 0%, rgba(59,130,246,0.12), transparent 40%),
+              radial-gradient(1000px circle at 100% 0%, rgba(99,102,241,0.12), transparent 40%),
+              radial-gradient(1000px circle at 0% 100%, rgba(56,189,248,0.12), transparent 40%),
+              linear-gradient(180deg, #f8fbff 0%, #f2f7ff 100%);
+}
+
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: -150% -50% auto auto;
+  width: 40%;
+  height: 300%;
+  transform: rotate(25deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  animation: shine 4.5s ease-in-out infinite;
+}
+@keyframes shine {
+  0% { transform: translateX(-120%) rotate(25deg); }
+  60% { transform: translateX(220%) rotate(25deg); }
+  100% { transform: translateX(220%) rotate(25deg); }
+}
+
+.soft-shadow {
+  box-shadow: 0 10px 35px rgba(2,6,23,0.08);
+}
+
+/* Dynamic floating animations */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+.float-delayed {
+  animation: float 6s ease-in-out infinite 2s;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Gradient text animations */
+.gradient-text-animated {
+  background: linear-gradient(-45deg, #3b82f6, #6366f1, #8b5cf6, #06b6d4);
+  background-size: 400% 400%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Pulse glow effect */
+.pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite alternate;
+}
+@keyframes pulseGlow {
+  from { box-shadow: 0 0 20px rgba(59,130,246,0.4); }
+  to { box-shadow: 0 0 30px rgba(59,130,246,0.8), 0 0 40px rgba(59,130,246,0.4); }
+}
+
+/* Dynamic background patterns */
+.bg-dynamic-gradient {
+  background: linear-gradient(-45deg, #f8fafc, #e2e8f0, #cbd5e1, #f1f5f9);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+/* Stagger animation utility */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: staggerIn 0.6s ease forwards;
+}
+.stagger-item:nth-child(1) { animation-delay: 0.1s; }
+.stagger-item:nth-child(2) { animation-delay: 0.2s; }
+.stagger-item:nth-child(3) { animation-delay: 0.3s; }
+.stagger-item:nth-child(4) { animation-delay: 0.4s; }
+.stagger-item:nth-child(5) { animation-delay: 0.5s; }
+@keyframes staggerIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
